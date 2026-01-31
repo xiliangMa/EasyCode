@@ -7,7 +7,7 @@
     </picture>
   </a>
 </p>
-<p align="center">The open source AI coding agent.</p>
+<p align="center">EasyCode - Customized AI coding assistant with liquid glass theme</p>
 <p align="center">
   <a href="https://opencode.ai/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
   <a href="https://www.npmjs.com/package/opencode-ai"><img alt="npm" src="https://img.shields.io/npm/v/opencode-ai?style=flat-square" /></a>
@@ -37,43 +37,37 @@
 
 ---
 
-### Installation
+### Development Installation
+
+EasyCode is a customized version of OpenCode. To run it locally:
 
 ```bash
-# YOLO
-curl -fsSL https://opencode.ai/install | bash
+# Clone the repository
+git clone https://github.com/your-username/easycode.git
+cd easycode
 
-# Package managers
-npm i -g opencode-ai@latest        # or bun/pnpm/yarn
-scoop install opencode             # Windows
-choco install opencode             # Windows
-brew install anomalyco/tap/opencode # macOS and Linux (recommended, always up to date)
-brew install opencode              # macOS and Linux (official brew formula, updated less)
-paru -S opencode-bin               # Arch Linux
-mise use -g opencode               # Any OS
-nix run nixpkgs#opencode           # or github:anomalyco/opencode for latest dev branch
+# Install dependencies
+bun install
+
+# Run development server
+bun run dev
+
+# For detailed platform-specific instructions, see [Development Guide](./DEVELOPMENT.md)
 ```
 
 > [!TIP]
 > Remove versions older than 0.1.x before installing.
 
-### Desktop App (BETA)
+### Desktop App
 
-OpenCode is also available as a desktop application. Download directly from the [releases page](https://github.com/anomalyco/opencode/releases) or [opencode.ai/download](https://opencode.ai/download).
+EasyCode can be packaged as a desktop application for all major platforms. For building instructions, see [Development Guide](./DEVELOPMENT.md).
 
-| Platform              | Download                              |
-| --------------------- | ------------------------------------- |
-| macOS (Apple Silicon) | `opencode-desktop-darwin-aarch64.dmg` |
-| macOS (Intel)         | `opencode-desktop-darwin-x64.dmg`     |
-| Windows               | `opencode-desktop-windows-x64.exe`    |
-| Linux                 | `.deb`, `.rpm`, or AppImage           |
-
-```bash
-# macOS (Homebrew)
-brew install --cask opencode-desktop
-# Windows (Scoop)
-scoop bucket add extras; scoop install extras/opencode-desktop
-```
+| Platform              | Build Output                   |
+| --------------------- | ------------------------------ |
+| macOS (Apple Silicon) | `EasyCode_1.0.0_aarch64.dmg`   |
+| macOS (Intel)         | `EasyCode_1.0.0_x64.dmg`       |
+| Windows               | `easycode_1.0.0_x64-setup.exe` |
+| Linux                 | `.deb`, `.rpm`, or AppImage    |
 
 #### Installation Directory
 
@@ -90,45 +84,72 @@ OPENCODE_INSTALL_DIR=/usr/local/bin curl -fsSL https://opencode.ai/install | bas
 XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://opencode.ai/install | bash
 ```
 
-### Agents
+### Features
 
-OpenCode includes two built-in agents you can switch between with the `Tab` key.
+EasyCode includes all the powerful features of OpenCode with a customized UI:
 
-- **build** - Default, full access agent for development work
-- **plan** - Read-only agent for analysis and code exploration
-  - Denies file edits by default
-  - Asks permission before running bash commands
-  - Ideal for exploring unfamiliar codebases or planning changes
-
-Also, included is a **general** subagent for complex searches and multistep tasks.
-This is used internally and can be invoked using `@general` in messages.
-
-Learn more about [agents](https://opencode.ai/docs/agents).
+- **Liquid Glass Theme**: Dark theme with glass morphism effects
+- **White Logo**: Clean, visible branding
+- **Multi-platform Support**: Windows, macOS, Linux
+- **AI Coding Assistant**: Built-in agents for development and analysis
+- **Desktop & Web**: Available as both desktop app and web interface
 
 ### Documentation
 
-For more info on how to configure OpenCode [**head over to our docs**](https://opencode.ai/docs).
+- [Development Guide](./DEVELOPMENT.md) - Running and building on all platforms
+- [OpenCode Documentation](https://opencode.ai/docs) - Original OpenCode documentation (most features apply)
+
+### Development & Building
+
+For detailed instructions on running and building EasyCode on different platforms, see our [Development Guide](./DEVELOPMENT.md).
 
 ### Contributing
 
-If you're interested in contributing to OpenCode, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request.
+If you're interested in contributing to EasyCode, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request.
 
-### Building on OpenCode
+### About EasyCode
 
-If you are working on a project that's related to OpenCode and is using "opencode" as a part of its name; for example, "opencode-dashboard" or "opencode-mobile", please add a note to your README to clarify that it is not built by the OpenCode team and is not affiliated with us in any way.
+EasyCode is a customized version of OpenCode with:
 
-### FAQ
+- Custom liquid glass dark theme
+- White EasyCode branding
+- Platform-specific optimizations
+- Enhanced visual design
 
-#### How is this different from Claude Code?
+This project is based on the open source OpenCode project but includes significant UI/UX customizations.
 
-It's very similar to Claude Code in terms of capability. Here are the key differences:
+### Quick Start
 
-- 100% open source
-- Not coupled to any provider. Although we recommend the models we provide through [OpenCode Zen](https://opencode.ai/zen); OpenCode can be used with Claude, OpenAI, Google or even local models. As models evolve the gaps between them will close and pricing will drop so being provider-agnostic is important.
-- Out of the box LSP support
-- A focus on TUI. OpenCode is built by neovim users and the creators of [terminal.shop](https://terminal.shop); we are going to push the limits of what's possible in the terminal.
-- A client/server architecture. This for example can allow OpenCode to run on your computer, while you can drive it remotely from a mobile app. Meaning that the TUI frontend is just one of the possible clients.
+1. **Clone and install**:
+
+   ```bash
+   git clone https://github.com/your-username/easycode.git
+   cd easycode
+   bun install
+   ```
+
+2. **Run development server**:
+
+   ```bash
+   # Start backend
+   bun run dev
+
+   # In another terminal, start frontend
+   cd packages/app && bun dev -- --port 4444
+   ```
+
+3. **Build for production**:
+
+   ```bash
+   # Web version
+   cd packages/app && bun run build
+
+   # Desktop version
+   cd packages/desktop && bun run tauri build
+   ```
+
+For complete instructions, see [Development Guide](./DEVELOPMENT.md).
 
 ---
 
-**Join our community** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+**Based on** [OpenCode](https://github.com/anomalyco/opencode) - The open source AI coding agent
