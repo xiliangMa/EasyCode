@@ -88,20 +88,38 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
       mediaQuery.addEventListener("change", handler)
       onCleanup(() => mediaQuery.removeEventListener("change", handler))
 
-      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME_ID)
-      const savedScheme = localStorage.getItem(STORAGE_KEYS.COLOR_SCHEME) as ColorScheme | null
-      if (savedTheme && store.themes[savedTheme]) {
-        setStore("themeId", savedTheme)
-      }
-      if (savedScheme) {
-        setStore("colorScheme", savedScheme)
-        if (savedScheme !== "system") {
-          setStore("mode", savedScheme)
+      // 强制使用液态玻璃主题
+      const forceTheme = "liquiddark"
+      const forceScheme = "dark" as ColorScheme
+
+      if (store.themes[forceTheme]) {
+        setStore("themeId", forceTheme)
+        setStore("colorScheme", forceScheme)
+        setStore("mode", "dark")
+        localStorage.setItem(STORAGE_KEYS.THEME_ID, forceTheme)
+        localStorage.setItem(STORAGE_KEYS.COLOR_SCHEME, forceScheme)
+
+        const currentTheme = store.themes[forceTheme]
+        if (currentTheme) {
+          cacheThemeVariants(currentTheme, forceTheme)
         }
-      }
-      const currentTheme = store.themes[store.themeId]
-      if (currentTheme) {
-        cacheThemeVariants(currentTheme, store.themeId)
+      } else {
+        // 回退到原始逻辑
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME_ID)
+        const savedScheme = localStorage.getItem(STORAGE_KEYS.COLOR_SCHEME) as ColorScheme | null
+        if (savedTheme && store.themes[savedTheme]) {
+          setStore("themeId", savedTheme)
+        }
+        if (savedScheme) {
+          setStore("colorScheme", savedScheme)
+          if (savedScheme !== "system") {
+            setStore("mode", savedScheme)
+          }
+        }
+        const currentTheme = store.themes[store.themeId]
+        if (currentTheme) {
+          cacheThemeVariants(currentTheme, store.themeId)
+        }
       }
     })
 

@@ -589,4 +589,30 @@
   --amber-dark-alpha-10: #ffce48f9;
   --amber-dark-alpha-11: #ffab0eef;
   --amber-dark-alpha-12: #fff8e1f9;
+
+  --liquid-dark-1: #000000;
+  --liquid-dark-2: #0a0a0a;
+  --liquid-dark-3: #141414;
+  --liquid-dark-4: #1a1a1a;
+  --liquid-dark-5: #202020;
+  --liquid-dark-6: #262626;
+  --liquid-dark-7: #2e2e2e;
+  --liquid-dark-8: #363636;
+  --liquid-dark-9: #404040;
+  --liquid-dark-10: #525252;
+  --liquid-dark-11: #969696;
+  --liquid-dark-12: #ffffff;
+  --liquid-accent-1: #3b82f6;
+  --liquid-accent-2: #60a5fa;
+  --liquid-accent-3: #93c5fd;
+  --liquid-accent-4: #22c55e;
+  --liquid-glow-1: rgba(59, 130, 246, 0.2);
+  --liquid-glow-2: rgba(59, 130, 246, 0.15);
+  --liquid-glow-3: rgba(34, 197, 94, 0.12);
+  --liquid-glow-4: rgba(255, 255, 255, 0.05);
+  --liquid-glass-1: rgba(20, 20, 20, 0.8);
+  --liquid-glass-2: rgba(30, 30, 30, 0.7);
+  --liquid-glass-3: rgba(40, 40, 40, 0.5);
+  --liquid-border-1: rgba(255, 255, 255, 0.1);
+  --liquid-border-2: rgba(59, 130, 246, 0.5);
 }
