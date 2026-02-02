@@ -400,6 +400,36 @@ export const SettingsGeneral: Component = () => {
             </SettingsRow>
           </div>
         </div>
+
+        {/* Auto Continue Section */}
+        <div class="flex flex-col gap-1">
+          <h3 class="text-14-medium text-text-strong pb-2">{language.t("settings.general.section.autoContinue")}</h3>
+
+          <div class="bg-surface-raised-base px-4 rounded-lg">
+            <SettingsRow
+              title={language.t("settings.general.autoContinue.enabled.title")}
+              description={language.t("settings.general.autoContinue.enabled.description")}
+            >
+              <Switch
+                checked={settings.autoContinue.enabled()}
+                onChange={(checked) => settings.autoContinue.setEnabled(checked)}
+              />
+            </SettingsRow>
+
+            <SettingsRow
+              title={language.t("settings.general.autoContinue.message.title")}
+              description={language.t("settings.general.autoContinue.message.description")}
+            >
+              <input
+                type="text"
+                value={settings.autoContinue.message()}
+                onInput={(e) => settings.autoContinue.setMessage(e.currentTarget.value)}
+                class="px-3 py-1.5 text-13-regular bg-surface-raised-strong rounded border border-border-weak-base focus:border-border-strong-base focus:outline-none w-64"
+                placeholder={language.t("settings.general.autoContinue.message.placeholder")}
+              />
+            </SettingsRow>
+          </div>
+        </div>
       </div>
     </ScrollFade>
   )

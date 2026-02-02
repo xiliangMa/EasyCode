@@ -517,6 +517,13 @@ export const dict = {
   "settings.general.section.notifications": "系统通知",
   "settings.general.section.updates": "更新",
   "settings.general.section.sounds": "音效",
+  "settings.general.section.autoContinue": "自动继续",
+
+  "settings.general.autoContinue.enabled.title": "启用自动继续",
+  "settings.general.autoContinue.enabled.description": "当AI停止响应时自动发送继续消息",
+  "settings.general.autoContinue.message.title": "继续消息",
+  "settings.general.autoContinue.message.description": "自动继续对话时发送的消息内容",
+  "settings.general.autoContinue.message.placeholder": "输入继续消息...",
 
   "settings.general.row.language.title": "语言",
   "settings.general.row.language.description": "更改 EasyCode 的显示语言",

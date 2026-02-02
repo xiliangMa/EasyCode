@@ -60,6 +60,8 @@ import { ConstrainDragYAxis, getDraggableId } from "@/utils/solid-dnd"
 import { usePermission } from "@/context/permission"
 import { decode64 } from "@/utils/base64"
 import { showToast } from "@opencode-ai/ui/toast"
+import { useSettings } from "@/context/settings"
+import { Identifier } from "@/utils/id"
 import {
   SessionHeader,
   SessionContextTab,
@@ -630,6 +632,75 @@ export default function Page() {
     if (!id) return
     setStore("expanded", id, status().type !== "idle")
   })
+
+  // Auto Continue Logic
+  const settings = useSettings()
+  const [autoContinueSent, setAutoContinueSent] = createSignal(false)
+
+  createEffect(
+    on(
+      () => status().type,
+      (currentStatus, prevStatus) => {
+        // Only trigger when transitioning from busy to idle
+        if (prevStatus === "busy" && currentStatus === "idle") {
+          // Check if auto continue is enabled
+          if (!settings.autoContinue.enabled()) return
+
+          // Check if we already sent auto continue for this turn
+          if (autoContinueSent()) return
+
+          const sessionID = params.id
+          if (!sessionID) return
+
+          // Get last message to check if it's from assistant
+          const messages = sync.data.message[sessionID] ?? []
+          const lastMessage = messages[messages.length - 1]
+          if (!lastMessage || lastMessage.role !== "assistant") return
+
+          // Get model and agent from last user message
+          const lastUserMsg = messages.findLast((m) => m.role === "user")
+          if (!lastUserMsg) return
+
+          const model = lastUserMsg.model
+          const agent = lastUserMsg.agent
+          if (!model || !agent) return
+
+          // Mark as sent to prevent duplicate sends
+          setAutoContinueSent(true)
+
+          // Send auto continue message after a short delay
+          setTimeout(() => {
+            const messageID = Identifier.ascending("message")
+            const continueText = settings.autoContinue.message()
+
+            void sdk.client.session
+              .prompt({
+                sessionID,
+                agent,
+                model,
+                messageID,
+                parts: [
+                  {
+                    id: Identifier.ascending("part"),
+                    type: "text",
+                    text: continueText,
+                  },
+                ],
+              })
+              .catch((err: unknown) => {
+                console.error("Auto continue failed:", err)
+              })
+          }, 500)
+        }
+
+        // Reset flag when starting a new busy state
+        if (currentStatus === "busy") {
+          setAutoContinueSent(false)
+        }
+      },
+      { defer: true },
+    ),
+  )
 
   const selectionPreview = (path: string, selection: FileSelection) => {
     const content = file.get(path)?.content?.content

@@ -33,6 +33,10 @@ export interface Settings {
   }
   notifications: NotificationSettings
   sounds: SoundSettings
+  autoContinue: {
+    enabled: boolean
+    message: string
+  }
 }
 
 const defaultSettings: Settings = {
@@ -60,6 +64,10 @@ const defaultSettings: Settings = {
     agent: "staplebops-01",
     permissions: "staplebops-02",
     errors: "nope-03",
+  },
+  autoContinue: {
+    enabled: false,
+    message: "按照计划继续优化迭代",
   },
 }
 
@@ -170,6 +178,16 @@ export const { use: useSettings, provider: SettingsProvider } = createSimpleCont
         errors: createMemo(() => store.sounds?.errors ?? defaultSettings.sounds.errors),
         setErrors(value: string) {
           setStore("sounds", "errors", value)
+        },
+      },
+      autoContinue: {
+        enabled: createMemo(() => store.autoContinue?.enabled ?? defaultSettings.autoContinue.enabled),
+        setEnabled(value: boolean) {
+          setStore("autoContinue", "enabled", value)
+        },
+        message: createMemo(() => store.autoContinue?.message ?? defaultSettings.autoContinue.message),
+        setMessage(value: string) {
+          setStore("autoContinue", "message", value)
         },
       },
     }

@@ -529,6 +529,14 @@ export const dict = {
   "settings.general.section.notifications": "System notifications",
   "settings.general.section.updates": "Updates",
   "settings.general.section.sounds": "Sound effects",
+  "settings.general.section.autoContinue": "Auto Continue",
+
+  "settings.general.autoContinue.enabled.title": "Enable Auto Continue",
+  "settings.general.autoContinue.enabled.description":
+    "Automatically send a continue message when the AI stops responding",
+  "settings.general.autoContinue.message.title": "Continue Message",
+  "settings.general.autoContinue.message.description": "The message to send when auto-continuing the conversation",
+  "settings.general.autoContinue.message.placeholder": "Enter continue message...",
 
   "settings.general.row.language.title": "Language",
   "settings.general.row.language.description": "Change the display language for EasyCode",
